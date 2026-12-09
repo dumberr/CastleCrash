@@ -83,5 +83,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2702285741873876395, guid: 15d4c96b61779ac409bc651ce8fb3824, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3232284529043064539}
   m_SourcePrefab: {fileID: 100100000, guid: 15d4c96b61779ac409bc651ce8fb3824, type: 3}
+--- !u!1 &5680825066986316143 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2702285741873876395, guid: 15d4c96b61779ac409bc651ce8fb3824, type: 3}
+  m_PrefabInstance: {fileID: 7734416535663701188}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &3232284529043064539
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5680825066986316143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e1654da35f863f4c9de3cb935a49c62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Flammable
+  burnDuration: 5
+  damagePerSecond: 5
+  spreadInterval: 1
+  spreadChance: 0.5
+  spreadDistance: 0.1
+  fireEffect: {fileID: 1762205340568169916, guid: 1414e6cc592ceb045b0bfe31e612f4b8, type: 3}
+  flamesPerUnit: 45

@@ -198,6 +198,8 @@ MonoBehaviour:
     limit: 1
   - prefab: {fileID: 2239073520844661148, guid: 53bb5d8b6236418d94420a7553b55c9b, type: 3}
     limit: 1
+  - prefab: {fileID: 195323661192914114, guid: 4d90f9f9d7618684984510b7c7d177b8, type: 3}
+    limit: 1
   startIndex: 0
   enableKeyboard: 1
 --- !u!114 &4235417636965542696
