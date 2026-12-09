@@ -18,6 +18,7 @@ public static class BlockArtGenerator
         Save("Block_Glass", Glass(), Tile, true);
         Save("Cracks_1", Cracks(1), CrackSize, false);
         Save("Cracks_2", Cracks(2), CrackSize, false);
+        Save("Barrel_Powder", Barrel(), 64, false);
         AssetDatabase.Refresh();
         Debug.Log($"Block art generat in {Folder}");
     }
@@ -143,6 +144,38 @@ public static class BlockArtGenerator
             if (branch && s > 6 && rng.NextDouble() < 0.08)
                 Crack(t, rng, pos, angle + (rng.NextDouble() < 0.5 ? 0.6f : -0.6f), length / 3, false);
         }
+    }
+
+    private static Texture2D Barrel()
+    {
+        const int w = 28, h = 36;
+        var t = new Texture2D(w, h, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
+        var wood = new Color32(150, 62, 38, 255);
+        var hoop = new Color32(92, 92, 104, 255);
+        var outline = new Color32(45, 22, 16, 255);
+        var mark = new Color32(235, 200, 60, 255);
+
+        for (int y = 0; y < h; y++)
+        {
+            float bulge = Mathf.Sin(y / (float)(h - 1) * Mathf.PI); // butoi
+            int half = Mathf.RoundToInt(10 + 3 * bulge);
+            int x0 = w / 2 - half, x1 = w / 2 + half - 1;
+            for (int x = 0; x < w; x++)
+            {
+                Color32 c = new(0, 0, 0, 0);
+                if (x >= x0 && x <= x1)
+                {
+                    c = wood;
+                    if (y == 5 || y == 6 || y == h - 7 || y == h - 6) c = hoop;
+                    if (x == x0 || x == x1 || y == 0 || y == h - 1) c = outline;
+                    int cx = Mathf.Abs(x - w / 2), cy = Mathf.Abs(y - h / 2);
+                    if (cx + cy <= 4) c = cx + cy == 4 ? outline : mark;
+                }
+                t.SetPixel(x, y, c);
+            }
+        }
+        t.Apply();
+        return t;
     }
 
     private static Texture2D New(int size) =>
