@@ -44,6 +44,9 @@ public class BlockVisual : MonoBehaviour
             box.size = Vector2.Scale(box.size, size);
             box.offset = Vector2.Scale(box.offset, size);
         }
+
+        var rb = GetComponent<Rigidbody2D>();
+        if (rb != null && rb.sleepMode == RigidbodySleepMode2D.StartAsleep) rb.Sleep(); // adormit iar
     }
 
     private void CreateCrackLayer()
