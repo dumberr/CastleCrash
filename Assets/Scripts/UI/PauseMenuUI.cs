@@ -64,7 +64,8 @@ public class PauseMenuUI : MonoBehaviour
 
     void ApplyVolume()
     {
-        AudioListener.volume = Mathf.Max(MusicVolume, SfxVolume);
+        // Muzica si efectele au volume separate, prin Audio Mixer (vezi AudioManager).
+        AudioManager.SetVolumes(MusicVolume, SfxVolume);
     }
 
     void BuildPauseButton()

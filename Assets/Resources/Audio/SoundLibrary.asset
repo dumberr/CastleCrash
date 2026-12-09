@@ -1,0 +1,99 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65f55982ad064add9da6de27463268af, type: 3}
+  m_Name: SoundLibrary
+  m_EditorClassIdentifier: Assembly-CSharp::SoundLibrary
+  mixer: {fileID: 24100000, guid: 3d21d4ce60d445bebadaf19d42c5504b, type: 2}
+  musicGroup: {fileID: 24300010, guid: 3d21d4ce60d445bebadaf19d42c5504b, type: 2}
+  sfxGroup: {fileID: 24300020, guid: 3d21d4ce60d445bebadaf19d42c5504b, type: 2}
+  musicVolumeParameter: MusicVolume
+  sfxVolumeParameter: SfxVolume
+  music: {fileID: 8300000, guid: 27d5615da8e14060967cda5bd0f646c3, type: 3}
+  musicVolume: 0.55
+  launch:
+    clips:
+    - {fileID: 8300000, guid: 5ff3c113ba384291983ff2edc7405113, type: 3}
+    volume: 0.8
+    pitchRange: {x: 0.94, y: 1.06}
+  explosion:
+    clips:
+    - {fileID: 8300000, guid: b51e46f37ae34886837134060cffa038, type: 3}
+    volume: 1
+    pitchRange: {x: 0.9, y: 1.05}
+  wood:
+    impact:
+      clips:
+      - {fileID: 8300000, guid: 2a04fa0d57e84cfcb9d2ced0d41802bf, type: 3}
+      - {fileID: 8300000, guid: 68945e73d73849c1bb56395f68404a6a, type: 3}
+      volume: 0.7
+      pitchRange: {x: 0.92, y: 1.08}
+    breakSound:
+      clips:
+      - {fileID: 8300000, guid: 9fcc82f4ad9c4222b608456a47ca3d5e, type: 3}
+      volume: 0.85
+      pitchRange: {x: 0.92, y: 1.08}
+  stone:
+    impact:
+      clips:
+      - {fileID: 8300000, guid: 8202acd921d94033957cb42d383b3353, type: 3}
+      - {fileID: 8300000, guid: 767f1f3f840f410fac4377e1a9d10544, type: 3}
+      volume: 0.8
+      pitchRange: {x: 0.92, y: 1.08}
+    breakSound:
+      clips:
+      - {fileID: 8300000, guid: 89aa532736544a0094e447d6c7bbd02a, type: 3}
+      volume: 0.9
+      pitchRange: {x: 0.92, y: 1.08}
+  glass:
+    impact:
+      clips:
+      - {fileID: 8300000, guid: 07af26b8f68344c4812e240e1409cdc3, type: 3}
+      - {fileID: 8300000, guid: 142944750bb24902bb59c30de8097cf5, type: 3}
+      volume: 0.6
+      pitchRange: {x: 0.92, y: 1.08}
+    breakSound:
+      clips:
+      - {fileID: 8300000, guid: ddd92357f3f64d6dad183ca30aca43ca, type: 3}
+      volume: 0.8
+      pitchRange: {x: 0.92, y: 1.08}
+  metal:
+    impact:
+      clips:
+      - {fileID: 8300000, guid: 5da6e54af75e4b71a751623dc5e48840, type: 3}
+      volume: 0.6
+      pitchRange: {x: 0.92, y: 1.08}
+    breakSound:
+      clips:
+      - {fileID: 8300000, guid: 6d272c03bae645c0aed24bb7d0584add, type: 3}
+      volume: 0.9
+      pitchRange: {x: 0.92, y: 1.08}
+  flesh:
+    impact:
+      clips:
+      - {fileID: 8300000, guid: 0eef9a45dce642f78ba90874e47ed086, type: 3}
+      volume: 0.75
+      pitchRange: {x: 0.92, y: 1.08}
+    breakSound:
+      clips:
+      - {fileID: 8300000, guid: 6d272c03bae645c0aed24bb7d0584add, type: 3}
+      volume: 0.9
+      pitchRange: {x: 0.92, y: 1.08}
+  victory:
+    clips:
+    - {fileID: 8300000, guid: 1f065417bba7401cb40d46536ca97acd, type: 3}
+    volume: 0.9
+    pitchRange: {x: 1, y: 1}
+  defeat:
+    clips:
+    - {fileID: 8300000, guid: 6fa85ef0e45c4022ac7b9e36b503edb9, type: 3}
+    volume: 0.9
+    pitchRange: {x: 1, y: 1}
