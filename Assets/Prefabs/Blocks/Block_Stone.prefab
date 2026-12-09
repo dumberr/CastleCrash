@@ -60,6 +60,10 @@ PrefabInstance:
       propertyPath: health
       value: 60
       objectReference: {fileID: 0}
+    - target: {fileID: 2109201055925142186, guid: 15d4c96b61779ac409bc651ce8fb3824, type: 3}
+      propertyPath: effect
+      value: 
+      objectReference: {fileID: 9148083173977304679, guid: 571d86bdc7e0b9d4892a22cd70142bfb, type: 3}
     - target: {fileID: 2702285741873876395, guid: 15d4c96b61779ac409bc651ce8fb3824, type: 3}
       propertyPath: m_Name
       value: Block_Stone

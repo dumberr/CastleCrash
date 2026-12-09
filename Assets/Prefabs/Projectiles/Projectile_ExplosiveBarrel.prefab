@@ -200,7 +200,7 @@ MonoBehaviour:
   explodeOnImpact: 1
   detonateOnInput: 1
   inputGracePeriod: 0.2
-  explosionEffect: {fileID: 0}
+  explosionEffect: {fileID: 6656854757456462129, guid: 77784dc2155010849920e60e9bc43858, type: 3}
   fallbackEffectSprite: {fileID: 21300000, guid: f070e9cf1e0013b47884fd79a4483eff, type: 3}
   fallbackEffectColor: {r: 1, g: 0.55, b: 0.1, a: 0.85}
   fallbackEffectDuration: 0.35
