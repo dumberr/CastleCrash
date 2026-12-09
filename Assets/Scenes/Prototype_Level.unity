@@ -1529,6 +1529,8 @@ GameObject:
   - component: {fileID: 594668296}
   - component: {fileID: 594668300}
   - component: {fileID: 594668301}
+  - component: {fileID: 594668302}
+  - component: {fileID: 594668303}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -1651,6 +1653,30 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ScoreHUD
   scoreText: {fileID: 1170815055}
+--- !u!114 &594668302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594668295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba63633f06eb50244967b5983e4a82a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+--- !u!114 &594668303
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 594668295}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0be1f3c07e7c97b43be56337701ab21c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PauseMenuUI
 --- !u!1001 &667234425
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2433,6 +2459,7 @@ GameObject:
   - component: {fileID: 984322071}
   - component: {fileID: 984322070}
   - component: {fileID: 984322073}
+  - component: {fileID: 984322074}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -2558,6 +2585,34 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &984322074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 984322069}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0d257991475346ab9d9a41f88fb8101a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
+  launcher: {fileID: 0}
+  followSmoothTime: 0.2
+  lookAheadTime: 0.25
+  maxLookAhead: 2
+  followOffset: {x: 0, y: 0.5}
+  followOrthoSize: 4.5
+  zoomSmoothTime: 0.4
+  returnDelay: 0.8
+  returnSmoothTime: 0.45
+  boundsMode: 0
+  customBounds:
+    serializedVersion: 2
+    x: -20
+    y: -8
+    width: 40
+    height: 16
 --- !u!1001 &988920814
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3003,6 +3058,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 473421115936049465, guid: 8c6b97ce6b138994e9544da04ddadd43, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1968663112}
+    - targetCorrespondingSourceObject: {fileID: 473421115936049465, guid: 8c6b97ce6b138994e9544da04ddadd43, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1968663116}
   m_SourcePrefab: {fileID: 100100000, guid: 8c6b97ce6b138994e9544da04ddadd43, type: 3}
 --- !u!1 &1394636438
 GameObject:
@@ -3983,6 +4041,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21b0a7161de7408bb6c40131c7f9240f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatapultAiming
+--- !u!114 &1968663116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968663111}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0c8aab3fa6197e34684fa6f518ec25a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  pointsCount: 25
+  timeStep: 0.07
 --- !u!1 &1970228469
 GameObject:
   m_ObjectHideFlags: 0

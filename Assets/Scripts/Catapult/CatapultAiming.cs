@@ -86,8 +86,25 @@ public class CatapultAiming : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Multiplicator de viteza al proiectilului incarcat (ex. piatra grea zboara mai incet).
+    /// Il seteaza ProjectileLauncher la incarcare; nu schimba puterea afisata in UI.
+    /// </summary>
+    public float SpeedMultiplier
+    {
+        get => speedMultiplier;
+        set
+        {
+            float v = Mathf.Max(0.01f, value);
+            if (Mathf.Approximately(v, speedMultiplier)) return;
+            speedMultiplier = v;
+            UpdateVisuals();
+            AimChanged?.Invoke();
+        }
+    }
+
     /// <summary>Viteza initiala pe care o primeste proiectilul.</summary>
-    public Vector2 LaunchVelocity => Direction * Power;
+    public Vector2 LaunchVelocity => Direction * (Power * speedMultiplier);
 
     /// <summary>Punctul din care pleaca proiectilul.</summary>
     public Vector2 LaunchPosition => launchPoint != null ? (Vector2)launchPoint.position : (Vector2)transform.position;
@@ -96,6 +113,7 @@ public class CatapultAiming : MonoBehaviour
 
     private Camera cam;
     private Vector2 dragStartWorld;
+    private float speedMultiplier = 1f;
 
     private void Awake()
     {
@@ -176,12 +194,17 @@ public class CatapultAiming : MonoBehaviour
             FireRequested?.Invoke();
     }
 
+    // Inceputul drag-ului e tinut in coordonate de ecran si convertit in world in fiecare frame,
+    // ca drag-ul sa ramana corect daca intre timp camera se misca (Camera Follow).
+    private Vector2 dragStartScreen;
+
     private void HandleMouse()
     {
         var mouse = Mouse.current;
         if (mouse == null || cam == null) return;
 
-        Vector2 mouseWorld = cam.ScreenToWorldPoint(mouse.position.ReadValue());
+        Vector2 mouseScreen = mouse.position.ReadValue();
+        Vector2 mouseWorld = cam.ScreenToWorldPoint(mouseScreen);
 
         if (mouse.leftButton.wasPressedThisFrame)
         {
@@ -189,10 +212,11 @@ public class CatapultAiming : MonoBehaviour
             if (dragStartRadius > 0f && Vector2.Distance(mouseWorld, LaunchPosition) > dragStartRadius) return;
 
             IsDragging = true;
-            dragStartWorld = mouseWorld;
+            dragStartScreen = mouseScreen;
         }
 
         if (!IsDragging) return;
+        dragStartWorld = cam.ScreenToWorldPoint(dragStartScreen);
 
         // Tragem "inapoi" ca la prastie: directia de lansare e opusa directiei de tragere.
         Vector2 pull = dragStartWorld - mouseWorld;
