@@ -6,6 +6,11 @@ using TMPro;
 public class GameScreensUI : MonoBehaviour
 {
     private static bool skipMenuOnce = false;
+    private static bool introShown = false;
+
+    private GameObject storyIntroPanel;
+    private GameObject storyEndingPanel;
+    private TMP_Text endingStatsText;
 
     private GameObject mainMenuPanel;
     private GameObject levelSelectPanel;
@@ -28,6 +33,8 @@ public class GameScreensUI : MonoBehaviour
         BuildMainMenu();
         BuildLevelSelect();
         BuildEndScreen();
+        BuildStoryIntro();
+        BuildStoryEnding();
 
         if (GameManager.Instance != null)
             GameManager.Instance.LevelEnded += OnLevelEnded;
@@ -36,6 +43,13 @@ public class GameScreensUI : MonoBehaviour
         {
             skipMenuOnce = false;
             mainMenuPanel.SetActive(false);
+        }
+        else if (!introShown)
+        {
+            introShown = true;
+            mainMenuPanel.SetActive(false);
+            storyIntroPanel.SetActive(true);
+            if (aiming != null) aiming.InputEnabled = false;
         }
         else
         {
@@ -53,7 +67,7 @@ public class GameScreensUI : MonoBehaviour
     void BuildMainMenu()
     {
         mainMenuPanel = CreateBackdrop("MainMenuPanel");
-        Transform box = CreateBox(mainMenuPanel.transform, 460, 380);
+        Transform box = CreateBox(mainMenuPanel.transform, 460, 445);
 
         CreateText(box, "CASTLE CRASH", 44, Color.white, 420, 70);
 
@@ -68,6 +82,12 @@ public class GameScreensUI : MonoBehaviour
             mainMenuPanel.SetActive(false);
             RefreshLevelSelect();
             levelSelectPanel.SetActive(true);
+        });
+
+        CreateButton(box, "POVESTE", new Color(0.6f, 0.42f, 0.15f), () =>
+        {
+            mainMenuPanel.SetActive(false);
+            storyIntroPanel.SetActive(true);
         });
 
         CreateButton(box, "QUIT", new Color(0.75f, 0.25f, 0.2f), () =>
@@ -272,8 +292,102 @@ public class GameScreensUI : MonoBehaviour
         endPanel.SetActive(false);
     }
 
+    void BuildStoryIntro()
+    {
+        storyIntroPanel = CreateBackdrop("StoryIntroPanel");
+        storyIntroPanel.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.92f);
+        Transform box = CreateBox(storyIntroPanel.transform, 900, 620);
+
+        CreateText(box, "REGELE NEBUN", 34, new Color(1f, 0.82f, 0.2f), 820, 48);
+        CreateStoryImage(box, "Story/Intro_MadKing", 760, 340);
+
+        var storyTxt = CreateText(
+            box,
+            "Regele Nebun a ridicat fortarete din piatra pe stancile furtunii si rade de tot regatul.\n" +
+            "Pregateste catapulta, gaseste punctele slabe si darama-i castelele unul cate unul!",
+            21, new Color(0.92f, 0.92f, 0.92f), 800, 82);
+        storyTxt.fontStyle = FontStyles.Normal;
+
+        CreateButton(box, "CONTINUA", new Color(0.2f, 0.65f, 0.25f), () =>
+        {
+            storyIntroPanel.SetActive(false);
+            mainMenuPanel.SetActive(true);
+        });
+
+        storyIntroPanel.SetActive(false);
+    }
+
+    void BuildStoryEnding()
+    {
+        storyEndingPanel = CreateBackdrop("StoryEndingPanel");
+        storyEndingPanel.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.92f);
+        Transform box = CreateBox(storyEndingPanel.transform, 900, 660);
+
+        CreateText(box, "VICTORIE! CADEREA REGELUI NEBUN", 32, new Color(1f, 0.85f, 0.2f), 840, 48);
+        CreateStoryImage(box, "Story/Ending_Victory", 760, 330);
+
+        var storyTxt = CreateText(
+            box,
+            "Ultima fortareata s-a prabusit sub loviturile catapultei!\n" +
+            "Coroana Regelui Nebun zace printre ruine, iar regatul este in sfarsit liber.",
+            21, new Color(0.92f, 0.92f, 0.92f), 800, 74);
+        storyTxt.fontStyle = FontStyles.Normal;
+
+        endingStatsText = CreateText(box, "Scor final: 0  |  Stele: 3 / 3", 24, Color.white, 600, 34);
+
+        var btnRow = new GameObject("ButtonsRow", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+        btnRow.transform.SetParent(box, false);
+        btnRow.GetComponent<RectTransform>().sizeDelta = new Vector2(520, 56);
+        var hl = btnRow.GetComponent<HorizontalLayoutGroup>();
+        hl.childAlignment = TextAnchor.MiddleCenter;
+        hl.spacing = 24;
+        hl.childControlWidth = false;
+        hl.childControlHeight = false;
+
+        CreateButton(btnRow.transform, "REJOACA", new Color(0.2f, 0.5f, 0.8f), () =>
+        {
+            skipMenuOnce = true;
+            if (GameManager.Instance != null) GameManager.Instance.Retry();
+        });
+
+        CreateButton(btnRow.transform, "MENIU", new Color(0.55f, 0.35f, 0.2f), () =>
+        {
+            skipMenuOnce = false;
+            if (GameManager.Instance != null) GameManager.Instance.GoToMainMenu();
+        });
+
+        storyEndingPanel.SetActive(false);
+    }
+
+    void CreateStoryImage(Transform parent, string resourcePath, float w, float h)
+    {
+        var frame = new GameObject("StoryImageFrame", typeof(RectTransform), typeof(Image));
+        frame.transform.SetParent(parent, false);
+        frame.GetComponent<RectTransform>().sizeDelta = new Vector2(w + 8, h + 8);
+        frame.GetComponent<Image>().color = new Color(0.75f, 0.6f, 0.2f, 0.9f);
+
+        var imgGo = new GameObject("StoryImage", typeof(RectTransform), typeof(RawImage));
+        imgGo.transform.SetParent(frame.transform, false);
+        var rt = imgGo.GetComponent<RectTransform>();
+        rt.sizeDelta = new Vector2(w, h);
+
+        var raw = imgGo.GetComponent<RawImage>();
+        Texture2D tex = Resources.Load<Texture2D>(resourcePath);
+        if (tex != null)
+            raw.texture = tex;
+        else
+            raw.color = new Color(0.2f, 0.2f, 0.25f);
+    }
+
     void OnLevelEnded(LevelResult r)
     {
+        if (r.Won && GameManager.Instance != null && !GameManager.Instance.HasNextLevel)
+        {
+            storyEndingPanel.SetActive(true);
+            endingStatsText.text = $"Scor final: {r.Score}  |  Stele: {r.Stars} / 3";
+            return;
+        }
+
         endPanel.SetActive(true);
 
         if (r.Won)
