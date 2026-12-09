@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelCatalog
   levels:
   - {fileID: 11400000, guid: 9882ea3acf16b6443bd841ad83c34928, type: 2}
+  - {fileID: 11400000, guid: 3ef2415def742314093d2638a7ab8b94, type: 2}
+  - {fileID: 11400000, guid: 623316502ef0a3146bc2794b15e70236, type: 2}
   mainMenuScene: 
