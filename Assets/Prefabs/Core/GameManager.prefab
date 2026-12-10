@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6021945642853556459}
   - component: {fileID: 3562546415873933152}
   - component: {fileID: 5488953874754397985}
+  - component: {fileID: 6262020661264255097}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -78,3 +79,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5e33fa73f1b550d4bafc6ee685e5df5f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelEndPlaceholder
+--- !u!114 &6262020661264255097
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2834990027331742168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9774177723afce40b4a80dd7839c434, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WindSystem
+  strongWind: 3
+  jitter: 0.2
+  arrowSprite: {fileID: 21300000, guid: 34373a46ec4e2104b8d36e1237fb0b2d, type: 3}
+  indicatorPosition: {x: 637, y: 310}
+  arrowHeight: 34
+  arrowGap: 2
+  panelColor: {r: 0.15, g: 0.15, b: 0.2, a: 0.6}

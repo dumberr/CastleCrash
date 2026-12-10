@@ -6,6 +6,7 @@ using Random = System.Random;
 public static class BlockArtGenerator
 {
     private const string Folder = "Assets/Art/Blocks";
+    private const string UiFolder = "Assets/Art/UI";
     private const int Tile = 32;
     private const int CrackSize = 64;
 
@@ -19,6 +20,8 @@ public static class BlockArtGenerator
         Save("Cracks_1", Cracks(1), CrackSize, false);
         Save("Cracks_2", Cracks(2), CrackSize, false);
         Save("Barrel_Powder", Barrel(), 64, false);
+        Directory.CreateDirectory(UiFolder);
+        Save("UI_WindArrow", Arrow(), 9, false, UiFolder);
         AssetDatabase.Refresh();
         Debug.Log($"Block art generat in {Folder}");
     }
@@ -178,6 +181,20 @@ public static class BlockArtGenerator
         return t;
     }
 
+    private static Texture2D Arrow()
+    {
+        const int w = 5, h = 9;
+        var t = new Texture2D(w, h, TextureFormat.RGBA32, false);
+        for (int y = 0; y < h; y++)
+        {
+            int d = Mathf.Abs(y - h / 2);
+            for (int x = 0; x < w; x++)
+                t.SetPixel(x, y, x == w - 1 - d || x == w - 2 - d ? Color.white : Color.clear);
+        }
+        t.Apply();
+        return t;
+    }
+
     private static Texture2D New(int size) =>
         new(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Point };
 
@@ -187,9 +204,9 @@ public static class BlockArtGenerator
         (byte)Mathf.Clamp(c.b + delta, 0, 255),
         c.a);
 
-    private static void Save(string name, Texture2D tex, int ppu, bool repeat)
+    private static void Save(string name, Texture2D tex, int ppu, bool repeat, string folder = Folder)
     {
-        string path = $"{Folder}/{name}.png";
+        string path = $"{folder}/{name}.png";
         File.WriteAllBytes(path, tex.EncodeToPNG());
         Object.DestroyImmediate(tex);
         AssetDatabase.ImportAsset(path);

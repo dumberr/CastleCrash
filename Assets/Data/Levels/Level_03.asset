@@ -16,3 +16,4 @@ MonoBehaviour:
   displayName: Nivelul 3
   twoStarScore: 8000
   threeStarScore: 11000
+  maxWind: 3

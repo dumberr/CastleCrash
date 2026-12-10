@@ -10,7 +10,11 @@ public class LevelData : ScriptableObject
     [SerializeField, Min(0)] private int twoStarScore = 3000;
     [SerializeField, Min(0)] private int threeStarScore = 6000;
 
+    [Header("Vant")]
+    [SerializeField, Min(0f)] private float maxWind;
+
     public string SceneName => sceneName;
+    public float MaxWind => maxWind;
     public string DisplayName => displayName;
     public int TwoStarScore => twoStarScore;
     public int ThreeStarScore => threeStarScore;
