@@ -185,7 +185,8 @@ public class AudioManager : MonoBehaviour
 
     private void PlayMusic()
     {
-        if (library == null || library.Music == null || musicSource.isPlaying) return;
+        if (library == null || library.Music == null) return;
+        if (musicSource.isPlaying && musicSource.clip == library.Music) return; // deja porneste
         musicSource.clip = library.Music;
         musicSource.Play();
     }

@@ -13,8 +13,10 @@ public class PowderBarrel : MonoBehaviour
     public bool HasExploded { get; private set; }
 
     private PhysicsBlock block;
+    private GameFeel feel;
 
     private void Awake() => block = GetComponent<PhysicsBlock>();
+    private void Start() => feel = FindFirstObjectByType<GameFeel>();
     private void OnEnable() => block.Broken += OnBroken;
     private void OnDisable() => block.Broken -= OnBroken;
 
@@ -27,6 +29,8 @@ public class PowderBarrel : MonoBehaviour
 
         Vector2 center = transform.position;
         if (explosionEffect != null) Instantiate(explosionEffect, center, Quaternion.identity);
+        if (feel != null) feel.ReportExplosion(); // shake + hitstop
+        AudioManager.PlayExplosionAt(center);
 
         var hits = new List<Collider2D>(); // nu static: lant
         var filter = new ContactFilter2D { useTriggers = false };
